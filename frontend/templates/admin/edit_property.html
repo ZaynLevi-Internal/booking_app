@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="auth-box">
+    <h2>Edit Property</h2>
+
+    <form method="POST">
+        <input type="text" name="title" value="{{ property.title }}" required>
+        <input type="text" name="location" value="{{ property.location }}" required>
+
+        <select name="type" required>
+            <option value="flat" {% if property.type == "flat" %}selected{% endif %}>Flat</option>
+            <option value="land" {% if property.type == "land" %}selected{% endif %}>Land</option>
+        </select>
+
+        <input type="number" name="price" value="{{ property.price }}" required>
+        <input type="text" name="image" value="{{ property.image }}">
+
+        <textarea name="description" rows="4" required>{{ property.description }}</textarea>
+
+        <button type="submit">Update Property</button>
+    </form>
+</div>
+
+{% endblock %}

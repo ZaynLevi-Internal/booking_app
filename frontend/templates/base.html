@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Page Title (supports child override later) -->
+    <title>{% block title %}YourLands{% endblock %}</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Favicon (optional – safe even if file not present yet) -->
+    <link rel="icon" href="{{ url_for('static', filename='images/yourlands-logo.png') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="{% if current_user.is_authenticated and current_user.role == 'admin' %}
+                {{ url_for('admin_dashboard') }}
+              {% else %}
+                {{ url_for('index') }}
+              {% endif %}"
+       class="logo-box">
+
+        <img
+            src="{{ url_for('static', filename='images/yourlands-logo.png') }}"
+            alt="YourLands Logo">
+
+        <span class="brand-name">YourLands</span>
+    </a>
+
+    <nav class="nav-menu">
+        {% if current_user.is_authenticated %}
+
+            {% if current_user.role == "admin" %}
+                <a href="{{ url_for('admin_dashboard') }}" class="nav-link">Admin</a>
+            {% endif %}
+
+            <span class="welcome">Hi, {{ current_user.name }}</span>
+            <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+
+        {% else %}
+            <a href="{{ url_for('login') }}" class="nav-link">Login</a>
+            <a href="{{ url_for('signup') }}" class="nav-btn">Signup</a>
+        {% endif %}
+    </nav>
+
+    <!-- HAMBURGER ICON -->
+    <div class="hamburger" id="hamburger">☰</div>
+
+</header>
+
+
+<main class="container">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    © 2025 YourLands. All rights reserved.
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a
+   href="https://wa.me/919703232849?text=Hi%20I%20am%20interested%20in%20YourLands%20properties"
+   class="whatsapp-float"
+   target="_blank"
+   aria-label="Chat with YourLands on WhatsApp">
+
+    <img
+        src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+        alt="WhatsApp"
+        width="55">
+</a>
+<script>
+const hamburger = document.getElementById("hamburger");
+const navMenu = document.querySelector(".nav-menu");
+
+hamburger.addEventListener("click", () => {
+    navMenu.classList.toggle("show");
+});
+</script>
+
+
+</body>
+</html>

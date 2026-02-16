@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="margin-bottom:20px;">
+    {% if page_title %}
+        {{ page_title }}
+    {% else %}
+        Properties
+    {% endif %}
+</h2>
+
+<div class="property-grid">
+
+    {% for p in properties %}
+    <div class="property-card">
+
+        <img
+            src="{{ url_for('static', filename='images/' + (p.image if p.image else 'yourlands-logo.png')) }}"
+            alt="{{ p.title }}">
+
+        <h3>{{ p.title }}</h3>
+        <p>📍 {{ p.location }}</p>
+        <p class="price">₹ {{ p.price }}</p>
+
+        {% if booked_property_ids is defined and p.id in booked_property_ids %}
+            <p style="color:#16a34a; font-weight:600;">
+                Payment: Paid ✅
+            </p>
+        {% else %}
+            <p style="color:#64748b;">Available</p>
+        {% endif %}
+
+        <!-- IMPORTANT: CORRECT FLOW -->
+        <a href="{{ url_for('book_property', property_id=p.id) }}"
+           class="primary-btn"
+           style="margin-top:10px;">
+            Buy / Rent Now
+        </a>
+
+    </div>
+    {% else %}
+        <p>No properties available.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

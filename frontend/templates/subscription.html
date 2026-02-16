@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="subscription-container">
+    <div class="subscription-card">
+        <h2>🔓 Unlock Full Access</h2>
+
+        <p class="sub-price">
+            ₹199 <span>/ month</span>
+        </p>
+
+        <ul class="sub-features">
+            <li>✅ View full property descriptions</li>
+            <li>✅ Access complete index insights</li>
+            <li>✅ Growth, trust & investment details</li>
+            <li>✅ Priority access to new listings</li>
+        </ul>
+
+        <a href="{{ url_for('subscription_payment') }}"
+           class="sub-btn">
+            Subscribe Now
+        </a>
+
+        <p class="sub-note">
+            * This is a demo subscription (dummy payment).
+        </p>
+    </div>
+</div>
+
+{% endblock %}

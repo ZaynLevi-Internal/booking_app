@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="admin-form-container">
+    <div class="admin-form-card">
+        <h2>Add Property</h2>
+
+        <form method="POST">
+            <div class="form-grid">
+                <input type="text" name="title" placeholder="Property Title" required>
+
+                <input type="text" name="location" placeholder="Location" required>
+
+                <select name="type" required>
+    <option value="land">Land</option>
+    <option value="flat">Flat</option>
+    <option value="independent_house">Independent House</option>
+</select>
+
+
+                <input type="number" name="price" placeholder="Price" required>
+
+                <input type="text" name="image" placeholder="Image filename (e.g. plot1.jpg)">
+            </div>
+
+            <textarea
+                name="description"
+                placeholder="Property Description"
+                rows="4"
+                required>
+            </textarea>
+
+            <button type="submit" class="primary-btn">
+                Add Property
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+{% block content %}
+
+{# ============================= #}
+{# LIMITED VIEW (DEFAULT USERS)  #}
+{# ============================= #}
+
+{% if not current_user.is_authenticated or not current_user.is_subscribed %}
+
+<!-- HERO -->
+<section class="hero">
+    <h1>🏡 Welcome to YourLands</h1>
+
+    <h5>
+        A trusted real estate platform for verified lands and flats,
+        owned and managed directly by us.
+    </h5>
+
+    <p>
+        Discover premium properties, transparent pricing,
+        and long-term investment opportunities.
+    </p>
+
+    <a href="{{ url_for('subscription') }}" class="primary-btn">
+        View Full Details
+    </a>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+    <div class="trust-box">
+        <h2>10+</h2>
+        <p>Years of Trust</p>
+    </div>
+
+    <div class="trust-box">
+        <h2>250+</h2>
+        <p>Happy Customers</p>
+    </div>
+</section>
+
+<!-- ABOUT (LIMITED) -->
+<section>
+    <h2>About YourLands</h2>
+    <p class="section-subtitle">
+        Built on trust, transparency, and long-term value.
+    </p>
+
+    <p style="max-width:800px; color:#475569;">
+        YourLands helps buyers and investors discover legally verified
+        lands and flats without middlemen. All properties listed on
+        our platform are company-owned, ensuring complete transparency,
+        fair pricing, and secure transactions.
+    </p>
+</section>
+
+<!-- HOW IT WORKS (TEASER) -->
+<section>
+    <h2>How It Works</h2>
+
+    <div class="process-steps">
+        <div class="step">
+            <h4>🔍 Discover</h4>
+            <p>Browse verified lands and flats.</p>
+        </div>
+
+        <div class="step">
+            <h4>📄 Verify</h4>
+            <p>Check legal and location details.</p>
+        </div>
+
+        <div class="step">
+            <h4>💳 Book</h4>
+            <p>Secure booking with transparent pricing.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PREMIUM TEASER -->
+<section style="background:#eef2ff; padding:30px; border-radius:14px;">
+    <h2>🔒 What You’ll Unlock</h2>
+    <p class="section-subtitle">
+        Available with subscription
+    </p>
+
+    <ul style="color:#475569; max-width:700px;">
+        <li>📈 Location-wise growth & appreciation insights</li>
+        <li>📊 Investment comparison between land & flats</li>
+        <li>📍 Detailed project descriptions and future plans</li>
+        <li>🧾 Complete legal & agreement transparency</li>
+    </ul>
+
+    <a href="{{ url_for('subscription') }}" class="sub-btn" style="margin-top:16px;">
+        Unlock Full Access
+    </a>
+</section>
+
+<p style="text-align:center; margin:30px 0; color:#64748b;">
+    🔑 Subscribe to access full insights and premium content.
+</p>
+
+
+
+{# ============================= #}
+{# FULL VIEW (SUBSCRIBED USERS)  #}
+{# ============================= #}
+
+{% else %}
+
+<section class="hero">
+    <h1>🏡 Welcome to YourLands</h1>
+
+    <h5>
+        YourLands is a trusted real estate platform offering
+        verified lands and flats directly owned and managed by us.
+    </h5>
+
+    <p>
+        Buy or rent verified properties with ease.
+        No brokers. No hidden charges.
+    </p>
+
+   <div class="hero-actions">
+    <a href="{{ url_for('lands') }}" class="primary-btn">
+        Explore Lands
+    </a>
+
+    <a href="{{ url_for('flats') }}" class="secondary-btn">
+        Explore Flats
+    </a>
+
+    <a href="{{ url_for('independent_houses') }}" class="secondary-btn">
+        Independent Houses
+    </a>
+</div>
+
+</section>
+
+
+<!-- TRUST NUMBERS -->
+<section class="trust">
+    <div class="trust-box">
+        <h2>10+</h2>
+        <p>Years of Experience</p>
+    </div>
+
+    <div class="trust-box">
+        <h2>250+</h2>
+        <p>Happy Customers</p>
+    </div>
+
+    <div class="trust-box">
+        <h2>120+</h2>
+        <p>Acres Developed</p>
+    </div>
+
+    <div class="trust-box">
+        <h2>50+</h2>
+        <p>Completed Projects</p>
+    </div>
+</section>
+
+<!-- AGREEMENT -->
+<div class="agreement-container">
+    <div class="agreement-card">
+        <h3>📄 Sample Agreement</h3>
+        <p>
+            Download a sample agreement to understand our
+            transparent booking and legal process.
+        </p>
+
+        <a href="{{ url_for('static', filename='docs/yourlands-agreement.pdf') }}"
+           class="agreement-btn"
+           download>
+            Download Agreement
+        </a>
+    </div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<section>
+    <h2>Why Choose YourLands?</h2>
+    <p class="section-subtitle">
+        We focus on trust, transparency, and long-term value.
+    </p>
+
+    <div class="why-grid">
+        <div class="why-card">
+            <h3>✅ Verified Properties</h3>
+            <p>All properties are legally verified and company-owned.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>💸 No Brokerage</h3>
+            <p>No agents. No commission. Direct dealing.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>📄 Clear Documentation</h3>
+            <p>Approved layouts and transparent paperwork.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>📍 Prime Locations</h3>
+            <p>Fast-developing and high-growth areas.</p>
+        </div>
+    </div>
+</section>
+
+<!-- INVESTMENT -->
+<section class="investment">
+    <h2>Why Invest in Land?</h2>
+    <p class="section-subtitle">
+        Land is the safest long-term investment.
+    </p>
+
+    <div class="investment-grid">
+        <div class="investment-card">
+            <h4>📈 High Appreciation</h4>
+            <p>Consistent growth in value over time.</p>
+        </div>
+
+        <div class="investment-card">
+            <h4>🛠️ Low Maintenance</h4>
+            <p>No maintenance costs like apartments.</p>
+        </div>
+
+        <div class="investment-card">
+            <h4>🔐 Secure Asset</h4>
+            <p>Physical asset with minimal risk.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+    <h2>What Our Customers Say</h2>
+
+    <div class="testimonial-grid">
+        <div class="testimonial-card">
+            <p>
+                “Transparent process and excellent support.
+                Highly recommend YourLands.”
+            </p>
+            <h4>— Ramesh Kumar</h4>
+            <span>Hyderabad</span>
+        </div>
+
+        <div class="testimonial-card">
+            <p>
+                “No brokerage and clear documents.
+                Booking was smooth.”
+            </p>
+            <h4>— Sita Reddy</h4>
+            <span>Bengaluru</span>
+        </div>
+
+        <div class="testimonial-card">
+            <p>
+                “Perfect platform for land investment.”
+            </p>
+            <h4>— Anil Sharma</h4>
+            <span>Pune</span>
+        </div>
+    </div>
+</section>
+
+{% endif %}
+
+{% endblock %}

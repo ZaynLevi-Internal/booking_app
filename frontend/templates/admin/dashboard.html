@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ADMIN BANNER -->
+<div class="admin-banner">
+    🔐 Admin Dashboard
+</div>
+
+<!-- ADMIN STATS (STATIC FOR NOW) -->
+<div class="admin-stats">
+    <div class="admin-stat-card">
+        <h3>Total Properties</h3>
+        <p>{{ properties|length }}</p>
+    </div>
+
+    <div class="admin-stat-card">
+        <h3>Booked</h3>
+        <p>{{ booked_property_ids|length }}</p>
+    </div>
+
+    <div class="admin-stat-card">
+        <h3>Available</h3>
+        <p>{{ properties|length - booked_property_ids|length }}</p>
+    </div>
+</div>
+
+<!-- ACTION -->
+<div style="margin-bottom:30px;">
+    <a href="{{ url_for('admin_add_property') }}" class="sub-btn">
+        + Add New Property
+    </a>
+</div>
+
+<h3>All Properties</h3>
+
+<div class="property-grid">
+    {% for p in properties %}
+        <div class="property-card">
+
+            {% if p.id in booked_property_ids %}
+                <div class="booked-badge"><strong>BOOKED</strong></div>
+            {% endif %}
+
+            <img src="{{ url_for('static', filename='images/' + (p.image if p.image else 'yourlands-logo.png')) }}">
+
+            <h3>{{ p.title }}</h3>
+            <p>📍 {{ p.location }}</p>
+            <p class="price">₹ {{ p.price }}</p>
+
+            {% if p.id in booked_property_ids %}
+                <p style="color:#16a34a; font-weight:600;">Payment: Paid ✅</p>
+            {% else %}
+                <p style="color:#6b7280;">Available</p>
+            {% endif %}
+
+            <div style="margin-top:12px;">
+                <a href="{{ url_for('admin_edit_property', property_id=p.id) }}"
+                   class="view-btn">
+                    Edit
+                </a>
+
+                <form method="POST"
+                      action="{{ url_for('admin_delete_property', property_id=p.id) }}"
+                      style="display:inline;"
+                      onsubmit="return confirm('Delete this property?');">
+
+                    <button type="submit"
+                            class="admin-delete-btn">
+                        Delete
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

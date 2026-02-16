@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="subscription-container">
+    <div class="subscription-card">
+        <h2>💳 Subscription Payment</h2>
+
+        <p class="sub-price">
+            ₹199 <span>/ month</span>
+        </p>
+
+        <p style="margin: 20px 0; color:#475569;">
+            This is a dummy payment page for demo purposes.
+        </p>
+
+        <form method="POST" action="{{ url_for('activate_subscription') }}">
+            <button type="submit" class="sub-btn">
+                Pay ₹199 & Activate
+            </button>
+        </form>
+
+        <p class="sub-note">
+            No real payment is processed.
+        </p>
+    </div>
+</div>
+
+{% endblock %}

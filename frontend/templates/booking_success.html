@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="auth-box">
+    <h2>🎉 Booking Successful</h2>
+
+    <p>Your booking has been confirmed.</p>
+    <p>Thank you for choosing YourLands.</p>
+
+   <a href="{{ url_for('user_bookings') }}" class="primary-btn" style="margin-left:10px;">
+    View My Bookings
+</a>
+
+</div>
+
+{% endblock %}

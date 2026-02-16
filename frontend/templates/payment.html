@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="auth-box">
+    <h2>Dummy Payment</h2>
+
+    <p><strong>Property:</strong> {{ property.title }}</p>
+    <p><strong>Amount:</strong> ₹ {{ property.price }}</p>
+
+    <form method="POST">
+        <input type="text" placeholder="Card Number" required>
+        <input type="text" placeholder="Expiry (MM/YY)" required>
+        <input type="text" placeholder="CVV" required>
+
+        <button type="submit">Pay Now</button>
+    </form>
+
+    <p style="margin-top:10px; font-size:13px; color:#6b7280;">
+        * This is a dummy payment for prototype purposes
+    </p>
+</div>
+
+{% endblock %}
